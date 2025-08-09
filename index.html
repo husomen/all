@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sex? Site</title>
+  <style>
+    body, html {
+      margin: 0; padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .media-container {
+      position: relative;
+      width: 90vw;
+      max-width: 900px;
+      height: calc(90vw * 9 / 16);
+      max-height: 506px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+      margin-bottom: 30px;
+      background: black;
+    }
+
+    .media-container img,
+    .media-container video {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: auto;
+      height: 100%;
+      min-width: 100%;
+      min-height: 100%;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 3s ease;
+      border-radius: 16px;
+    }
+
+    .media-container img.visible,
+    .media-container video.visible {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .content-box {
+      background: rgba(255 255 255 / 0.95);
+      padding: 40px 60px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      max-width: 400px;
+      width: 90vw;
+      color: #111;
+      text-align: center;
+      user-select: none;
+    }
+
+    .content-box h1 {
+      font-size: 3.5rem;
+      margin: 0 0 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 45px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s ease;
+      color: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      min-width: 110px;
+      position: relative;
+    }
+
+    .btn.yes {
+      background-color: #28a745;
+    }
+    .btn.yes:hover {
+      background-color: #218838;
+    }
+
+    .btn.no {
+      background-color: #dc3545;
+    }
+    .btn.no:hover {
+      background-color: #c82333;
+    }
+
+    @media (max-width: 480px) {
+      .content-box {
+        padding: 30px 20px;
+      }
+      .content-box h1 {
+        font-size: 2.5rem;
+      }
+      .btn {
+        font-size: 1.4rem;
+        padding: 12px 25px;
+        min-width: 90px;
+      }
+      .buttons {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="media-container">
+    <img src="foto7.jpeg" alt="Fotoğraf" id="photo" class="visible" />
+    <video id="video" preload="auto" playsinline muted>
+      <source src="video.mp4" type="video/mp4" />
+      Tarayıcınız video etiketini desteklemiyor.
+    </video>
+  </div>
+
+  <div class="content-box">
+    <h1>sex?</h1>
+    <div class="buttons" id="buttons">
+      <button class="btn yes" id="yesBtn">yes</button>
+      <button class="btn no" id="noBtn">no</button>
+    </div>
+  </div>
+
+  <script>
+    const photo = document.getElementById('photo');
+    const video = document.getElementById('video');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const buttonsDiv = document.getElementById('buttons');
+
+    // 5 saniye fotoğraf göster, sonra video aç
+    setTimeout(() => {
+      photo.classList.remove('visible');
+      video.classList.add('visible');
+      video.play();
+    }, 5000);
+
+    // Video bittiğinde tekrar fotoğrafa dön
+    video.addEventListener('ended', () => {
+      video.classList.remove('visible');
+      photo.classList.add('visible');
+    });
+
+    // Yes butonuna tıklayınca video sesi açılır ve video oynar
+    yesBtn.addEventListener('click', () => {
+      if (!video.classList.contains('visible')) {
+        // Video görünmüyorsa videoya geç
+        photo.classList.remove('visible');
+        video.classList.add('visible');
+      }
+      video.muted = false;
+      video.play();
+    });
+
+    // No butonuna tıklanınca rastgele hareket etsin
+    noBtn.addEventListener('click', () => {
+      const parentRect = buttonsDiv.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = parentRect.width - btnRect.width;
+      const maxY = parentRect.height - btnRect.height;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    });
+  </script>
+
+</body>
+</html>
